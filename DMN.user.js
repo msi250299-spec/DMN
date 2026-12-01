@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DMN
 // @namespace    https://tampermonkey.net/
-// @version      5.3
+// @version      6.0
 // @description  kot
 // @match        https://*.tankionline.com/*
 // @updateURL    https://raw.githubusercontent.com/msi250299-spec/DMN/refs/heads/main/DMN.user.js
@@ -2305,9 +2305,10 @@ keySound();
                 if (resultCounted) return;
 
                 const text = element.textContent
-                .trim()
-                .toUpperCase()
-                .replace(/\s+/g, ' ');
+    .trim()
+    .toUpperCase()
+    .replace(/[!?.]+$/g, '')
+    .replace(/\s+/g, ' ');
 
                 const statKey = RESULTS[text];
 
