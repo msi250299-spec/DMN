@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         DMNыыневоый
+// @name         DMN
 // @namespace    https://tampermonkey.net/
-// @version      5.0
+// @version      5.1
 // @description  kot
 // @match        https://*.tankionline.com/*
 // @updateURL    https://raw.githubusercontent.com/msi250299-spec/DMN/refs/heads/main/DMN.user.js
