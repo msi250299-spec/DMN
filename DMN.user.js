@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DMN
 // @namespace    https://tampermonkey.net/
-// @version      5.1
+// @version      5.2
 // @description  kot
 // @match        https://*.tankionline.com/*
 // @updateURL    https://raw.githubusercontent.com/msi250299-spec/DMN/refs/heads/main/DMN.user.js
@@ -2309,83 +2309,126 @@ keySound();
 
 
 
-function pressTabAndRead(callback) {
-    if (!isInBattle()) return;
 
-    const PANEL_SELECTOR =
-        '.BattleTabStatisticComponentStyle-container.tt-expanded';
+    function pressTabAndRead(callback) {
+        if (!isInBattle()) return;
 
-    function readDeaths(panel) {
-        const cell = panel?.querySelector(CELL_SELECTOR);
-        const match = cell?.textContent.trim().match(/^(\d+)\s*\/\s*(\d+)$/);
+        const PANEL_SELECTOR =
+            '.BattleTabStatisticComponentStyle-container.tt-expanded';
 
-        return match ? Number(match[2]) : null;
+        const NICK_SELECTOR =
+            '.UserInfoContainerStyle-userNameRank';
+
+        const NICK_CELL_SELECTOR =
+            '.BattleTabStatisticComponentStyle-nicknameCell';
+
+        function normalizeNick(nick) {
+            return (nick || '')
+                .trim()
+                .replace(/^\[[^\]]+\]\s*/, '')
+                .trim()
+                .toLowerCase();
+        }
+
+        function readDeaths(panel) {
+            const myNick = normalizeNick(
+                document.querySelector(NICK_SELECTOR)?.textContent
+            );
+
+            if (!myNick) {
+                console.log('[DMN TAB] Не удалось получить мой ник');
+                return null;
+            }
+
+            const rows = panel.querySelectorAll('tr');
+
+            for (const row of rows) {
+                const nickCell = row.querySelector(NICK_CELL_SELECTOR);
+
+                if (!nickCell) continue;
+
+                const rowNick = normalizeNick(nickCell.textContent);
+
+                if (rowNick !== myNick) continue;
+
+                const cell = row.querySelector(CELL_SELECTOR);
+                const match = cell?.textContent
+                    .trim()
+                    .match(/^(\d+)\s*\/\s*(\d+)$/);
+
+                if (!match) return null;
+
+                console.log('[DMN TAB] Найден мой игрок:', nickCell.textContent.trim());
+
+                return Number(match[2]);
+            }
+
+            console.log('[DMN TAB] Мой ник не найден в таблице:', myNick);
+            return null;
+        }
+
+        // Если TAB открыт вручную, ничего не скрываем и не закрываем.
+        const existingPanel = document.querySelector(PANEL_SELECTOR);
+
+        if (existingPanel) {
+            callback(readDeaths(existingPanel));
+            return;
+        }
+
+        const keyEvent = type => new KeyboardEvent(type, {
+            key: 'Tab',
+            code: 'Tab',
+            keyCode: 9,
+            which: 9,
+            bubbles: true,
+            cancelable: true
+        });
+
+        let finished = false;
+
+        const observer = new MutationObserver(() => {
+            if (finished) return;
+
+            const panel = document.querySelector(PANEL_SELECTOR);
+
+            if (!panel) return;
+
+            // Скрываем только автоматически открытую панель.
+            panel.style.setProperty('visibility', 'hidden', 'important');
+
+            const deaths = readDeaths(panel);
+
+            if (deaths === null) return;
+
+            finished = true;
+            observer.disconnect();
+
+            document.dispatchEvent(keyEvent('keyup'));
+
+            callback(deaths);
+        });
+
+        observer.observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class']
+        });
+
+        document.dispatchEvent(keyEvent('keydown'));
+
+        setTimeout(() => {
+            if (finished) return;
+
+            finished = true;
+            observer.disconnect();
+
+            document.dispatchEvent(keyEvent('keyup'));
+
+            console.log('[DMN TAB] Не удалось прочитать статистику');
+        }, 1000);
     }
 
-    // Если TAB открыт вручную, ничего не скрываем и не закрываем.
-    const existingPanel = document.querySelector(PANEL_SELECTOR);
-
-    if (existingPanel) {
-        callback(readDeaths(existingPanel));
-        return;
-    }
-
-    const keyEvent = type => new KeyboardEvent(type, {
-        key: 'Tab',
-        code: 'Tab',
-        keyCode: 9,
-        which: 9,
-        bubbles: true,
-        cancelable: true
-    });
-
-    let finished = false;
-    let panel = null;
-
-    const observer = new MutationObserver(() => {
-        if (finished) return;
-
-        const found = document.querySelector(PANEL_SELECTOR);
-
-        if (!found) return;
-
-        panel = found;
-
-        // Скрываем только автоматически открытую панель.
-        panel.style.setProperty('visibility', 'hidden', 'important');
-
-        const deaths = readDeaths(panel);
-
-        if (deaths === null) return;
-
-        finished = true;
-        observer.disconnect();
-
-        document.dispatchEvent(keyEvent('keyup'));
-
-        callback(deaths);
-    });
-
-    observer.observe(document.documentElement, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['class']
-    });
-
-    document.dispatchEvent(keyEvent('keydown'));
-
-    setTimeout(() => {
-        if (finished) return;
-
-        finished = true;
-        observer.disconnect();
-
-        document.dispatchEvent(keyEvent('keyup'));
-
-        console.log('[DMN TAB] Не удалось прочитать статистику');
-    }, 1000);
-}
 
 
     function initializeBaseline() {
