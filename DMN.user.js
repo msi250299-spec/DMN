@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DMN
 // @namespace    https://tampermonkey.net/
-// @version      6.0
+// @version      6.2
 // @description  kot
 // @match        https://*.tankionline.com/*
 // @updateURL    https://raw.githubusercontent.com/msi250299-spec/DMN/refs/heads/main/DMN.user.js
@@ -1667,11 +1667,16 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
 
         let statsPeriod = 'all';
 
-        const GOLD = '#E5B94F';
-        const GREEN = '#16A875';
-        const RED = '#D94350';
-        const DRAW = '#E58B32';
-        const MUTED = 'rgba(225,235,229,0.88)';
+       const GOLD = '#EBCB82';
+const GREEN = '#DCC078';
+const RED = '#BD8588';
+const DRAW = '#C9D3DF';
+const MUTED = 'rgba(215,225,235,0.78)';
+
+const STAT_BG =
+    'linear-gradient(145deg, rgba(27,40,32,0.94), rgba(11,19,14,0.91))';
+
+const STAT_BORDER = 'rgba(235,203,130,0.27)';
         Object.assign(statsView.style, {
 
             display: 'flex',
@@ -1731,164 +1736,127 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
         makePeriodButton('МЕСЯЦ', 'month');
         makePeriodButton('ВСЁ ВРЕМЯ', 'all');
 
-        // Круговая диаграмма
-        const chartWrap = document.createElement('div');
+       // Круговая диаграмма DMN — тонкое премиальное кольцо
+const chartWrap = document.createElement('div');
 
-        Object.assign(chartWrap.style, {
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            padding: scaled(7) + ' 0',
-            flexShrink: '0'
-        });
+Object.assign(chartWrap.style, {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+padding: scaled(2) + ' 0',
+    flexShrink: '0'
+});
 
-        const chart = document.createElement('div');
+const chart = document.createElement('div');
 
-        Object.assign(chart.style, {
-            position: 'relative',
-            width: scaled(88),
-            height: scaled(88),
-            borderRadius: '50%',
-            filter: 'drop-shadow(0 5px 7px rgba(0,0,0,0.45))',
-            transition: 'transform .3s cubic-bezier(.2,.8,.2,1)'
-        });
+Object.assign(chart.style, {
+    position: 'relative',
+    width: scaled(96),
+    height: scaled(96)
+});
 
-        const chartSvg = document.createElementNS(
-            'http://www.w3.org/2000/svg',
-            'svg'
-        );
+const chartSvg = document.createElementNS(
+    'http://www.w3.org/2000/svg',
+    'svg'
+);
 
-        chartSvg.setAttribute('viewBox', '0 0 100 100');
+chartSvg.setAttribute('viewBox', '0 0 100 100');
 
-        Object.assign(chartSvg.style, {
-            position: 'absolute',
-            inset: '0',
-            width: '100%',
-            height: '100%',
-            overflow: 'visible'
-        });
+Object.assign(chartSvg.style, {
+    width: '100%',
+    height: '100%',
+    overflow: 'visible'
+});
 
-        const chartCenter = document.createElement('div');
+const chartTrack = document.createElementNS(
+    'http://www.w3.org/2000/svg',
+    'circle'
+);
 
-        Object.assign(chartCenter.style, {
-            position: 'absolute',
-            top: '17%',
-            left: '17%',
-            width: '66%',
-            height: '66%',
-            borderRadius: '50%',
-            background: 'radial-gradient(circle at 35% 25%, #34443b 0%, #19251f 58%, #0c1511 100%)',
-            border: '1px solid rgba(205,220,205,0.25)',
-            boxShadow: [
-                'inset 0 3px 7px rgba(255,255,255,0.10)',
-                'inset 0 -5px 9px rgba(0,0,0,0.55)',
-                '0 1px 4px rgba(0,0,0,0.5)'
-            ].join(','),
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            pointerEvents: 'none'
-        });
+chartTrack.setAttribute('cx', '50');
+chartTrack.setAttribute('cy', '50');
+chartTrack.setAttribute('r', '42');
+chartTrack.setAttribute('fill', 'none');
+chartTrack.setAttribute('stroke', 'rgba(205,216,230,0.10)');
+chartTrack.setAttribute('stroke-width', '5');
 
-        const matchCount = document.createElement('div');
+chartSvg.appendChild(chartTrack);
 
-        Object.assign(matchCount.style, {
-            color: '#f0f3ed',
-            fontFamily: FONT_UI,
-            fontSize: scaled(17),
-            fontWeight: '700',
-            textShadow: '0 2px 5px rgba(0,0,0,0.7)'
-        });
+const chartCenter = document.createElement('div');
 
-        const matchCaption = document.createElement('div');
-        matchCaption.textContent = 'МАТЧЕЙ';
+Object.assign(chartCenter.style, {
+    position: 'absolute',
+    inset: '0',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    pointerEvents: 'none'
+});
 
-        Object.assign(matchCaption.style, {
-            color: MUTED,
-            fontFamily: FONT_UI,
-            fontSize: scaled(7),
-            letterSpacing: '0.12em'
-        });
+const matchCount = document.createElement('div');
 
-        chartCenter.append(matchCount, matchCaption);
-        chart.append(chartSvg, chartCenter);
-        chartWrap.appendChild(chart);
+Object.assign(matchCount.style, {
+    color: '#F3EBDD',
+    fontFamily: FONT_UI,
+    fontSize: scaled(19),
+    fontWeight: '600',
+    lineHeight: '1',
+    textShadow: '0 1px 5px rgba(0,0,0,0.6)'
+});
 
-        // Анимация круга
-        let chartSectors = [];
+const matchCaption = document.createElement('div');
+matchCaption.textContent = 'МАТЧЕЙ';
 
-        chartWrap.addEventListener('mouseenter', () => {
-            chart.style.transform = 'translateY(-4px) scale(1.04)';
+Object.assign(matchCaption.style, {
+    color: 'rgba(205,216,230,0.65)',
+    fontFamily: FONT_UI,
+    fontSize: scaled(6.5),
+    letterSpacing: '0.16em',
+    marginTop: scaled(4)
+});
 
-            chartSectors.forEach(sector => {
-                sector.path.setAttribute(
-                    'transform',
-                    `translate(${sector.x} ${sector.y})`
-                );
-            });
-        });
+chartCenter.append(matchCount, matchCaption);
+chart.append(chartSvg, chartCenter);
+chartWrap.appendChild(chart);
 
-        chartWrap.addEventListener('mouseleave', () => {
-            chart.style.transform = 'translateY(0) scale(1)';
+let chartSectors = [];
 
-            chartSectors.forEach(sector => {
-                sector.path.setAttribute('transform', 'translate(0 0)');
-            });
-        });
+const createSector = (startAngle, endAngle, color) => {
+    const circle = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        'circle'
+    );
 
-        const createSector = (startAngle, endAngle, color) => {
-            const cx = 50;
-            const cy = 50;
-            const outer = 48;
-            const inner = 29;
+    const radius = 42;
+    const circumference = 2 * Math.PI * radius;
+    const value = (endAngle - startAngle) / 360 * circumference;
+    const gap = 2.5;
 
-            const gap = Math.min(1.2, (endAngle - startAngle) / 4);
+    circle.setAttribute('cx', '50');
+    circle.setAttribute('cy', '50');
+    circle.setAttribute('r', String(radius));
+    circle.setAttribute('fill', 'none');
+    circle.setAttribute('stroke', color);
+    circle.setAttribute('stroke-width', '5');
+    circle.setAttribute('stroke-linecap', 'round');
 
-            const start = (startAngle + gap - 90) * Math.PI / 180;
-            const end = (endAngle - gap - 90) * Math.PI / 180;
+    circle.setAttribute(
+        'stroke-dasharray',
+        `${Math.max(0, value - gap)} ${circumference}`
+    );
 
-            const x1 = cx + outer * Math.cos(start);
-            const y1 = cy + outer * Math.sin(start);
-            const x2 = cx + outer * Math.cos(end);
-            const y2 = cy + outer * Math.sin(end);
+    circle.setAttribute(
+        'stroke-dashoffset',
+        String(-startAngle / 360 * circumference)
+    );
 
-            const x3 = cx + inner * Math.cos(end);
-            const y3 = cy + inner * Math.sin(end);
-            const x4 = cx + inner * Math.cos(start);
-            const y4 = cy + inner * Math.sin(start);
+    circle.setAttribute('transform', 'rotate(-90 50 50)');
 
-            const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+    circle.style.transition = 'opacity 0.2s ease';
 
-            const path = document.createElementNS(
-                'http://www.w3.org/2000/svg',
-                'path'
-            );
-
-            path.setAttribute('d', [
-                `M ${x1} ${y1}`,
-                `A ${outer} ${outer} 0 ${largeArc} 1 ${x2} ${y2}`,
-                `L ${x3} ${y3}`,
-                `A ${inner} ${inner} 0 ${largeArc} 0 ${x4} ${y4}`,
-                'Z'
-            ].join(' '));
-
-            path.setAttribute('fill', color);
-            path.setAttribute('transform', 'translate(0 0)');
-
-            path.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)';
-            path.style.transformBox = 'fill-box';
-            path.style.filter = 'brightness(1)';
-
-            const middle = (startAngle + endAngle) / 2;
-            const radians = (middle - 90) * Math.PI / 180;
-
-            return {
-                path,
-                x: Math.cos(radians) * 3.5,
-                y: Math.sin(radians) * 3.5
-            };
-        };
+    return { path: circle };
+};
 
         // Легенда
         const legend = document.createElement('div');
@@ -1916,8 +1884,9 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
             Object.assign(value.style, {
                 color,
                 fontFamily: FONT_UI,
-                fontSize: scaled(13),
-                fontWeight: '700',
+                fontSize: scaled(12),
+fontWeight: '400',
+letterSpacing: '0.03em',
                 textShadow: '0 1px 5px rgba(0,0,0,0.5)'
             });
 
@@ -1948,46 +1917,48 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
             display: 'grid',
             gridTemplateColumns: '1fr auto 1fr',
             alignItems: 'center',
-            padding: scaled(5) + ' 0',
+           padding: scaled(3) + ' 0',
             borderBottom: '1px solid rgba(200,215,205,0.13)',
             flexShrink: '0'
         });
 
-        const makeMetric = (label, color) => {
-            const block = document.createElement('div');
+       const makeMetric = (label, color) => {
+    const block = document.createElement('div');
 
-            Object.assign(block.style, {
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: scaled(2)
-            });
+    Object.assign(block.style, {
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: scaled(4)
+    });
 
-            const title = document.createElement('div');
-            title.textContent = label;
+    const title = document.createElement('div');
+    title.textContent = label;
 
-            Object.assign(title.style, {
-                color: MUTED,
-                fontFamily: FONT_UI,
-                fontSize: scaled(8),
-                letterSpacing: '0.15em'
-            });
+    Object.assign(title.style, {
+        color: 'rgba(205,216,230,0.65)',
+        fontFamily: FONT_UI,
+        fontSize: scaled(7),
+        fontWeight: '400',
+        letterSpacing: '0.19em'
+    });
 
-            const value = document.createElement('div');
+    const value = document.createElement('div');
 
-            Object.assign(value.style, {
-                color,
-                fontFamily: FONT_UI,
-                fontSize: scaled(18),
-                fontWeight: '700',
-                textShadow: '0 2px 6px rgba(0,0,0,0.55)'
-            });
+    Object.assign(value.style, {
+        color,
+        fontFamily: FONT_UI,
+        fontSize: scaled(17),
+        fontWeight: '400',
+        letterSpacing: '0.04em',
+        textShadow: '0 1px 3px rgba(0,0,0,0.35)'
+    });
 
-            block.append(title, value);
-            kdBlock.appendChild(block);
+    block.append(title, value);
+    kdBlock.appendChild(block);
 
-            return value;
-        };
+    return value;
+};
 
 
         const winRateValue = makeMetric('ПОБЕДЫ', GREEN);
@@ -1997,40 +1968,52 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
         resetStatsButton.textContent = '↻';
         resetStatsButton.title = 'Сбросить статистику';
 
-        Object.assign(resetStatsButton.style, {
-            width: scaled(22),
-height: scaled(22),
-            padding: '0',
-            alignSelf: 'center',
-            justifySelf: 'center',
+       Object.assign(resetStatsButton.style, {
+    width: scaled(22),
+    height: scaled(22),
+    padding: '0',
+    alignSelf: 'center',
+    justifySelf: 'center',
 
-            background: 'linear-gradient(180deg, rgba(125,35,43,0.95), rgba(65,17,23,0.98))',
-            border: '1px solid rgba(235,90,100,0.65)',
-            borderRadius: scaled(5),
+    background: 'linear-gradient(145deg, rgba(35,43,38,0.95), rgba(12,20,15,0.98))',
+    border: '1px solid rgba(232,199,126,0.45)',
+    borderRadius: scaled(5),
 
-            color: '#FFE1E2',
-            fontFamily: 'Arial, sans-serif',
-            fontSize: scaled(19),
-            fontWeight: '700',
-            lineHeight: '1',
+    color: '#E8C77E',
+    fontFamily: 'Arial, sans-serif',
+    fontSize: scaled(19),
+    fontWeight: '700',
+    lineHeight: '1',
 
-            cursor: 'pointer',
-            boxShadow: '0 2px 5px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,190,190,0.2)',
-            transition: 'all 0.15s ease'
-        });
+    cursor: 'pointer',
+    boxShadow: '0 2px 5px rgba(0,0,0,0.45)',
+    transition: 'all 0.15s ease'
+});
 
+resetStatsButton.addEventListener('mouseenter', () => {
+    resetStatsButton.style.borderColor = '#E8C77E';
+    resetStatsButton.style.background =
+        'linear-gradient(145deg, rgba(65,55,35,0.95), rgba(25,30,22,0.98))';
+});
+
+resetStatsButton.addEventListener('mouseleave', () => {
+    resetStatsButton.style.borderColor = 'rgba(232,199,126,0.45)';
+    resetStatsButton.style.background =
+        'linear-gradient(145deg, rgba(35,43,38,0.95), rgba(12,20,15,0.98))';
+});
+
+kdBlock.appendChild(resetStatsButton);
         resetStatsButton.addEventListener('mouseenter', () => {
-            resetStatsButton.style.borderColor = '#FF8A91';
-            resetStatsButton.style.background =
-                'linear-gradient(180deg, rgba(165,48,58,1), rgba(95,24,32,1))';
-        });
+    resetStatsButton.style.borderColor = '#E8C77E';
+    resetStatsButton.style.background =
+        'linear-gradient(145deg, rgba(65,55,35,0.95), rgba(25,30,22,0.98))';
+});
 
-        resetStatsButton.addEventListener('mouseleave', () => {
-            resetStatsButton.style.borderColor = 'rgba(235,90,100,0.65)';
-            resetStatsButton.style.background =
-                'linear-gradient(180deg, rgba(125,35,43,0.95), rgba(65,17,23,0.98))';
-        });
-
+resetStatsButton.addEventListener('mouseleave', () => {
+    resetStatsButton.style.borderColor = 'rgba(232,199,126,0.45)';
+    resetStatsButton.style.background =
+        'linear-gradient(145deg, rgba(35,43,38,0.95), rgba(12,20,15,0.98))';
+});
         kdBlock.appendChild(resetStatsButton);
 
         const kdValue = makeMetric('K / D', GOLD);
@@ -2042,100 +2025,99 @@ height: scaled(22),
         Object.assign(combatStats.style, {
             display: 'grid',
             gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-            gap: scaled(5),
-            padding: scaled(5) + ' 0',
+            gap: scaled(4),
+padding: scaled(2) + ' 0',
             flexShrink: '0'
         });
 
-        const makeCombatStat = (label, color, background) => {
-            const block = document.createElement('div');
+       const makeCombatStat = (label, color, background) => {
+    const block = document.createElement('div');
 
-            Object.assign(block.style, {
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: scaled(5),
-                padding: scaled(8) + ' ' + scaled(5),
-                minHeight: scaled(48),
-                background: background,
-                border: `1px solid ${color}35`,
-                borderRadius: scaled(4),
-                boxShadow: 'inset 0 1px 4px rgba(255,255,255,0.045)',
-                overflow: 'hidden',
-                minWidth: '0'
-            });
+    Object.assign(block.style, {
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: scaled(3),
+        padding: scaled(5) + ' ' + scaled(3),
+        minHeight: scaled(39),
+        background,
+        border: `1px solid ${color}40`,
+        borderRadius: scaled(4),
+        boxShadow: 'inset 0 1px 3px rgba(255,255,255,0.035)',
+        overflow: 'hidden',
+        minWidth: '0'
+    });
 
-            const accent = document.createElement('div');
+    const accent = document.createElement('div');
 
-            Object.assign(accent.style, {
-                position: 'absolute',
-                left: '0',
-                top: '0',
-                bottom: '0',
-                width: '3px',
-                background: color,
-                boxShadow: `0 0 8px ${color}80`
-            });
+    Object.assign(accent.style, {
+        position: 'absolute',
+        left: '0',
+        top: '5px',
+        bottom: '5px',
+        width: '2px',
+        background: color,
+        opacity: '0.75'
+    });
 
-            const caption = document.createElement('div');
-            caption.textContent = label;
+    const caption = document.createElement('div');
+    caption.textContent = label;
 
-            Object.assign(caption.style, {
-                width: '100%',
-                height: scaled(12),
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: MUTED,
-                fontFamily: FONT_UI,
-                fontSize: scaled(6.5),
-                letterSpacing: '0.04em',
-                textAlign: 'center',
-                whiteSpace: 'normal',
-                lineHeight: '1'
-            });
+    Object.assign(caption.style, {
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: 'rgba(205,216,230,0.78)',
+        fontFamily: FONT_UI,
+        fontSize: scaled(6.5),
+        fontWeight: '400',
+        letterSpacing: '0.10em',
+        textAlign: 'center',
+        whiteSpace: 'normal',
+        lineHeight: '1.2'
+    });
 
-            const value = document.createElement('div');
+    const value = document.createElement('div');
 
-            Object.assign(value.style, {
-                width: '100%',
-                color,
-                fontFamily: FONT_UI,
-                fontSize: scaled(16),
-                fontWeight: '700',
-                textAlign: 'center',
-                lineHeight: '1',
-                textShadow: '0 2px 5px rgba(0,0,0,0.5)'
-            });
+    Object.assign(value.style, {
+        width: '100%',
+        color,
+        fontFamily: FONT_UI,
+        fontSize: scaled(15),
+        fontWeight: '400',
+        letterSpacing: '0.04em',
+        textAlign: 'center',
+        lineHeight: '1',
+        textShadow: '0 1px 3px rgba(0,0,0,0.4)'
+    });
 
-            // Сохраняем fill для совместимости с updateStats()
-            const fill = document.createElement('div');
+    const fill = document.createElement('div');
 
-            block.append(accent, caption, value);
-            combatStats.appendChild(block);
+    block.append(accent, caption, value);
+    combatStats.appendChild(block);
 
-            return { value, fill };
-        };
+    return { value, fill };
+};
+const killsStat = makeCombatStat(
+    'УБИЙСТВА',
+    '#EBCB82',
+    STAT_BG
+);
 
-        const killsStat = makeCombatStat(
-            'УБИЙСТВА',
-            GREEN,
-            'linear-gradient(145deg, rgba(22,168,117,0.13), rgba(8,16,13,0.45))'
-        );
+const deathsStat = makeCombatStat(
+    'СМЕРТИ',
+    '#BD8588',
+    STAT_BG
+);
 
-        const deathsStat = makeCombatStat(
-            'СМЕРТИ',
-            RED,
-            'linear-gradient(145deg, rgba(217,67,80,0.13), rgba(8,16,13,0.45))'
-        );
-
-        const flagsStat = makeCombatStat(
-            'ДОСТАВЛЕНО ФЛАГОВ',
-            '#50B6FF',
-            'linear-gradient(145deg, rgba(80,182,255,0.13), rgba(8,16,13,0.45))'
-        );
+const flagsStat = makeCombatStat(
+    'ДОСТАВЛЕНО ФЛАГОВ',
+    '#C9D3DF',
+    STAT_BG
+);
 
         // Обновление статистики
         const updateStats = () => {
@@ -3110,7 +3092,7 @@ console.log('[DMN] Убийства и смерти по TAB включены');
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    gap: scaled(6),
+                    gap: scaled(3),
                     flex: '0 0 auto',
                     minHeight: scaled(18)
                 });
