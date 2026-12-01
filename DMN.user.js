@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DMN
 // @namespace    https://tampermonkey.net/
-// @version      5.2
+// @version      5.3
 // @description  kot
 // @match        https://*.tankionline.com/*
 // @updateURL    https://raw.githubusercontent.com/msi250299-spec/DMN/refs/heads/main/DMN.user.js
@@ -1540,54 +1540,130 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
         const scroll = document.createElement('div');
 
         // Статистика DMN
-        const statsData = {
+
+        // DMN: отдельная статистика для каждого аккаунта
+        const createEmptyStats = () => ({
             all:   { wins: 0, losses: 0, draws: 0, kills: 0, deaths: 0 },
             week:  { wins: 0, losses: 0, draws: 0, kills: 0, deaths: 0 },
             month: { wins: 0, losses: 0, draws: 0, kills: 0, deaths: 0 },
             day:   { wins: 0, losses: 0, draws: 0, kills: 0, deaths: 0 }
-        };
+        });
 
-        // DMN: автоматическое сохранение статистики
-        (() => {
-            const STORAGE_KEY = 'dmn_stats_v1';
+        const statsData = createEmptyStats();
 
-            // Загружаем сохранённые результаты
+        let currentStatsAccount = null;
+        let currentStatsStorageKey = null;
+        let loadingAccountStats = false;
+
+        const STATS_STORAGE_PREFIX = 'dmn_stats_v3_';
+
+        function getCurrentAccountNick() {
+            const element = document.querySelector(
+                '.UserInfoContainerStyle-userNameRank'
+            );
+
+            return (element?.textContent || '')
+                .trim()
+                .replace(/^\[[^\]]+\]\s*/, '')
+                .trim()
+                .toLowerCase();
+        }
+
+        function saveAccountStats() {
+            if (!currentStatsStorageKey || loadingAccountStats) return;
+
             try {
-                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                localStorage.setItem(
+                    currentStatsStorageKey,
+                    JSON.stringify(statsData)
+                );
+            } catch (error) {
+                console.error('[DMN] Ошибка сохранения:', error);
+            }
+        }
 
-                if (saved) {
-                    for (const period of ['all', 'week', 'month', 'day']) {
-                        if (saved[period]) {
-                            Object.assign(statsData[period], saved[period]);
-                        }
-                    }
-                }
+        function loadAccountStats(nick) {
+            const storageKey =
+                STATS_STORAGE_PREFIX + encodeURIComponent(nick);
+
+            let saved = null;
+
+            try {
+                saved = JSON.parse(localStorage.getItem(storageKey));
             } catch (error) {
                 console.error('[DMN] Ошибка загрузки:', error);
             }
 
-            // Автоматическое сохранение при любом изменении
-            function save() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(statsData));
-                } catch (error) {
-                    console.error('[DMN] Ошибка сохранения:', error);
-                }
-            }
+            loadingAccountStats = true;
 
-            // Перехватываем изменения статистики
+            const emptyStats = createEmptyStats();
+
             for (const period of ['all', 'week', 'month', 'day']) {
-                statsData[period] = new Proxy(statsData[period], {
-                    set(target, property, value) {
-                        target[property] = value;
-                        save();
-                        return true;
-                    }
-                });
+                Object.assign(
+                    statsData[period],
+                    emptyStats[period],
+                    saved?.[period] || {}
+                );
             }
 
-            console.log('[DMN] Автосохранение включено');
-        })();
+            loadingAccountStats = false;
+
+            currentStatsAccount = nick;
+            currentStatsStorageKey = storageKey;
+
+            console.log('[DMN] Загружен аккаунт:', nick);
+            console.log('[DMN] Статистика аккаунта:', statsData);
+
+            setTimeout(() => {
+                if (typeof updateStats === 'function') {
+                    updateStats();
+                }
+            }, 0);
+        }
+
+        function checkStatsAccount() {
+            const nick = getCurrentAccountNick();
+
+            // Ник ещё не появился в интерфейсе
+            if (!nick) return;
+
+            // Аккаунт не изменился
+            if (nick === currentStatsAccount) return;
+
+            // Сохраняем предыдущий аккаунт
+            saveAccountStats();
+
+            // Загружаем статистику нового аккаунта
+            loadAccountStats(nick);
+        }
+
+        // Автосохранение при изменении любого показателя
+        for (const period of ['all', 'week', 'month', 'day']) {
+            statsData[period] = new Proxy(statsData[period], {
+                set(target, property, value) {
+                    target[property] = value;
+                    saveAccountStats();
+                    return true;
+                }
+            });
+        }
+
+        // Отслеживание смены аккаунта
+        const statsAccountObserver = new MutationObserver(() => {
+            checkStatsAccount();
+        });
+
+        statsAccountObserver.observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+
+        // Первичная проверка аккаунта
+        checkStatsAccount();
+
+        console.log('[DMN] Раздельная статистика аккаунтов включена');
+
 
         let statsPeriod = 'all';
 
@@ -2283,10 +2359,11 @@ keySound();
     const ROW_SELECTOR = '.BattleTabStatisticComponentStyle-selectedRowBackGround';
     const CELL_SELECTOR = '.BattleTabStatisticComponentStyle-dlCell';
 
-    let lastDeaths = null;
-    let baselineTimer = null;
-    let deathCheckPending = false;
-    let lastDeathCheck = 0;
+  let lastKills = null;
+let lastDeaths = null;
+let baselineTimer = null;
+let statsCheckPending = false;
+let statsCheckQueued = false;
 
     function isInBattle() {
         return !!document.querySelector(HUD_SELECTOR);
@@ -2360,7 +2437,10 @@ keySound();
 
                 console.log('[DMN TAB] Найден мой игрок:', nickCell.textContent.trim());
 
-                return Number(match[2]);
+                return {
+    kills: Number(match[1]),
+    deaths: Number(match[2])
+};
             }
 
             console.log('[DMN TAB] Мой ник не найден в таблице:', myNick);
@@ -2434,10 +2514,15 @@ keySound();
     function initializeBaseline() {
         if (!isInBattle() || lastDeaths !== null) return;
 
-        pressTabAndRead(deaths => {
-            if (deaths !== null) {
-                lastDeaths = deaths;
-                console.log('[DMN TAB] Начальное число смертей:', lastDeaths);
+        pressTabAndRead(stats => {
+            if (stats !== null) {
+                lastKills = stats.kills;
+                lastDeaths = stats.deaths;
+
+                console.log(
+                    '[DMN TAB] Начальная статистика:',
+                    stats.kills + '/' + stats.deaths
+                );
                 return;
             }
 
@@ -2447,57 +2532,61 @@ keySound();
         });
     }
 
-    function checkDeathByTab() {
-        const now = Date.now();
+    function checkStatsByTab() {
+        if (!isInBattle()) return;
 
-        if (
-            deathCheckPending ||
-            now - lastDeathCheck < 1500 ||
-            !isInBattle()
-        ) return;
-
-        deathCheckPending = true;
-        lastDeathCheck = now;
-
-        pressTabAndRead(deaths => {
-            deathCheckPending = false;
-
-            if (deaths === null) {
-                console.log('[DMN TAB] Не удалось прочитать статистику');
-                return;
-            }
-
-            if (lastDeaths === null) {
-                lastDeaths = deaths;
-                console.log('[DMN TAB] Начальное число смертей:', deaths);
-                return;
-            }
-
-            const difference = deaths - lastDeaths;
-
-            if (difference > 0) {
-                lastDeaths = deaths;
-
-                for (const period of ['all', 'week', 'month', 'day']) {
-                    statsData[period].deaths += difference;
-                }
-
-                updateStats();
-
-                console.log('[DMN] +' + difference + ' СМЕРТЬ по TAB');
-            } else {
-                console.log('[DMN TAB] Смертей не прибавилось:', deaths);
-            }
-        });
-    }
-
-    function addKill() {
-        for (const period of ['all', 'week', 'month', 'day']) {
-            statsData[period].kills++;
+        if (statsCheckPending) {
+            statsCheckQueued = true;
+            return;
         }
 
-        updateStats();
-        console.log('[DMN] +1 УБИЙСТВО');
+        statsCheckPending = true;
+
+        pressTabAndRead(stats => {
+            statsCheckPending = false;
+
+            if (stats === null) {
+                console.log('[DMN TAB] Не удалось прочитать статистику');
+            } else if (lastKills === null || lastDeaths === null) {
+                lastKills = stats.kills;
+                lastDeaths = stats.deaths;
+
+                console.log('[DMN TAB] Начальная статистика:', stats);
+            } else {
+                const killDifference = stats.kills - lastKills;
+                const deathDifference = stats.deaths - lastDeaths;
+
+                lastKills = stats.kills;
+                lastDeaths = stats.deaths;
+
+                let changed = false;
+
+                if (killDifference > 0) {
+                    for (const period of ['all', 'week', 'month', 'day']) {
+                        statsData[period].kills += killDifference;
+                    }
+
+                    console.log('[DMN] +' + killDifference + ' УБИЙСТВО по TAB');
+                    changed = true;
+                }
+
+                if (deathDifference > 0) {
+                    for (const period of ['all', 'week', 'month', 'day']) {
+                        statsData[period].deaths += deathDifference;
+                    }
+
+                    console.log('[DMN] +' + deathDifference + ' СМЕРТЬ по TAB');
+                    changed = true;
+                }
+
+                if (changed) updateStats();
+            }
+
+            if (statsCheckQueued) {
+                statsCheckQueued = false;
+                setTimeout(checkStatsByTab, 100);
+            }
+        });
     }
 
     const battleObserver = new MutationObserver(() => {
@@ -2509,8 +2598,10 @@ keySound();
                 }, 1000);
             }
         } else {
+            lastKills = null;
             lastDeaths = null;
-            deathCheckPending = false;
+            statsCheckPending = false;
+            statsCheckQueued = false;
 
             if (baselineTimer !== null) {
                 clearTimeout(baselineTimer);
@@ -2531,6 +2622,7 @@ keySound();
         }, 1000);
     }
 
+
     AudioBufferSourceNode.prototype.start = function () {
         const buffer = this.buffer;
 
@@ -2544,21 +2636,22 @@ keySound();
                 Math.abs(duration - DEATH_DURATION) <= TOLERANCE &&
                 getFingerprint(buffer) === DEATH_FINGERPRINT
             ) {
-                console.log('[DMN] Сигнал смерти: проверяю TAB');
-                checkDeathByTab();
+               console.log('[DMN] Сигнал смерти: проверяю TAB');
+checkStatsByTab();
             } else if (
                 channels === 1 &&
                 Math.abs(duration - KILL_DURATION) <= TOLERANCE &&
                 getFingerprint(buffer) === KILL_FINGERPRINT
             ) {
-                addKill();
+                console.log('[DMN] Сигнал убийства: проверяю TAB');
+checkStatsByTab();
             }
         }
 
         return originalStart.apply(this, arguments);
     };
 
-    console.log('[DMN] Убийства по звуку, смерти по TAB включены');
+console.log('[DMN] Убийства и смерти по TAB включены');
 })();
 
 
