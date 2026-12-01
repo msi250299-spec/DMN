@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         DMN
+// @name         DMNыыневоый
 // @namespace    https://tampermonkey.net/
-// @version      4.6
+// @version      5.0
 // @description  kot
 // @match        https://*.tankionline.com/*
 // @updateURL    https://raw.githubusercontent.com/msi250299-spec/DMN/refs/heads/main/DMN.user.js
@@ -200,8 +200,8 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
         Object.assign(
             button.style,
             active
-                ? (isHovered ? STYLE_ACTIVE_HOVER : STYLE_ACTIVE)
-                : (isHovered ? STYLE_IDLE_HOVER : STYLE_IDLE)
+            ? (isHovered ? STYLE_ACTIVE_HOVER : STYLE_ACTIVE)
+            : (isHovered ? STYLE_IDLE_HOVER : STYLE_IDLE)
         );
     }
 
@@ -216,21 +216,21 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
     // ------------------------------------------------------------
 
     const FRAME_BG =
-        'linear-gradient(145deg, rgba(15,28,22,0.85), rgba(15,28,22,0.85))';
+          'linear-gradient(145deg, rgba(15,28,22,0.85), rgba(15,28,22,0.85))';
 
     const FRAME_BORDER = '1px solid rgba(' + BEIGE + ',0.55)';
 
     const GLOW_BASE =
-        '0 0 ' + glow(6) + ' rgba(' + BEIGE + ',0.45), ' +
-        '0 0 ' + glow(18) + ' rgba(' + BEIGE + ',0.22)';
+          '0 0 ' + glow(6) + ' rgba(' + BEIGE + ',0.45), ' +
+          '0 0 ' + glow(18) + ' rgba(' + BEIGE + ',0.22)';
 
     const GLOW_GOLD =
-        '0 0 ' + glow(7) + ' rgba(244,205,125,0.55), ' +
-        '0 0 ' + glow(20) + ' rgba(244,205,125,0.28)';
+          '0 0 ' + glow(7) + ' rgba(244,205,125,0.55), ' +
+          '0 0 ' + glow(20) + ' rgba(244,205,125,0.28)';
 
     const GLOW_SILVER =
-        '0 0 ' + glow(7) + ' rgba(205,216,230,0.55), ' +
-        '0 0 ' + glow(20) + ' rgba(205,216,230,0.28)';
+          '0 0 ' + glow(7) + ' rgba(205,216,230,0.55), ' +
+          '0 0 ' + glow(20) + ' rgba(205,216,230,0.28)';
 
     const DROP_SHADOW = '0 ' + scaled(4) + ' ' + scaled(14) + ' rgba(0,0,0,0.45)';
 
@@ -364,8 +364,8 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
             overflow: 'visible',
             pointerEvents: 'none',
             filter:
-                'drop-shadow(0 0 ' + scaled(2) + ' rgba(240,222,168,0.65)) ' +
-                'drop-shadow(0 0 ' + scaled(6) + ' rgba(240,222,168,0.35))'
+            'drop-shadow(0 0 ' + scaled(2) + ' rgba(240,222,168,0.65)) ' +
+            'drop-shadow(0 0 ' + scaled(6) + ' rgba(240,222,168,0.35))'
         });
 
         return svg;
@@ -388,17 +388,17 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
         const k = half * 0.55;
 
         const bell =
-            'C ' + (x0 + k) + ' ' + yb + ' ' + (cx - k) + ' ' + top + ' ' + cx + ' ' + top + ' ' +
-            'C ' + (cx + k) + ' ' + top + ' ' + (x1 - k) + ' ' + yb + ' ' + x1 + ' ' + yb;
+              'C ' + (x0 + k) + ' ' + yb + ' ' + (cx - k) + ' ' + top + ' ' + cx + ' ' + top + ' ' +
+              'C ' + (cx + k) + ' ' + top + ' ' + (x1 - k) + ' ' + yb + ' ' + x1 + ' ' + yb;
 
         return {
             r: r,
             line:
-                'M 0.5 ' + yc +
-                ' A ' + rr + ' ' + rr + ' 0 0 1 ' + r + ' ' + yb +
-                ' L ' + x0 + ' ' + yb + ' ' + bell +
-                ' L ' + (W - r) + ' ' + yb +
-                ' A ' + rr + ' ' + rr + ' 0 0 1 ' + (W - 0.5) + ' ' + yc,
+            'M 0.5 ' + yc +
+            ' A ' + rr + ' ' + rr + ' 0 0 1 ' + r + ' ' + yb +
+            ' L ' + x0 + ' ' + yb + ' ' + bell +
+            ' L ' + (W - r) + ' ' + yb +
+            ' A ' + rr + ' ' + rr + ' 0 0 1 ' + (W - 0.5) + ' ' + yc,
             fill: 'M ' + x0 + ' ' + yb + ' ' + bell + ' Z'
         };
     }
@@ -552,15 +552,15 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
                 { duration: COLLAPSE_MS * 0.85, easing: 'ease-in', fill: 'forwards' }),
             run(chip,
                 [
-                    { opacity: 0, transform: 'scale(0.6)' },
-                    { opacity: 1, transform: 'scale(1)' }
-                ],
+                { opacity: 0, transform: 'scale(0.6)' },
+                { opacity: 1, transform: 'scale(1)' }
+            ],
                 {
-                    duration: COLLAPSE_MS,
-                    delay: COLLAPSE_MS * 0.3,
-                    easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)',
-                    fill: 'both'
-                })
+                duration: COLLAPSE_MS,
+                delay: COLLAPSE_MS * 0.3,
+                easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)',
+                fill: 'both'
+            })
         ];
 
         finishAfter(group);
@@ -601,9 +601,9 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
                 { duration: EXPAND_MS * 0.8, easing: 'ease-out', fill: 'backwards' }),
             run(chip,
                 [
-                    { opacity: 1, transform: 'scale(1)' },
-                    { opacity: 0, transform: 'scale(0.6)' }
-                ],
+                { opacity: 1, transform: 'scale(1)' },
+                { opacity: 0, transform: 'scale(0.6)' }
+            ],
                 { duration: EXPAND_MS * 0.55, easing: 'ease-in', fill: 'forwards' })
         ];
 
@@ -682,13 +682,13 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
 
         animation.finished
             .then(() => {
-                if (settingsAnim === animation) {
-                    settingsAnim = null;
-                }
+            if (settingsAnim === animation) {
+                settingsAnim = null;
+            }
 
-                settingsEl.style.overflow = '';
-                keepOnScreen();
-            })
+            settingsEl.style.overflow = '';
+            keepOnScreen();
+        })
             .catch(() => {});
     }
 
@@ -727,20 +727,20 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
 
         animation.finished
             .then(() => {
-                if (!settingsOpen) {
-                    settingsEl.style.display = 'none';
-                    settingsEl.style.overflow = '';
-                    joinMenus(false);
-                }
+            if (!settingsOpen) {
+                settingsEl.style.display = 'none';
+                settingsEl.style.overflow = '';
+                joinMenus(false);
+            }
 
-                try {
-                    animation.cancel();
-                } catch (error) {}
+            try {
+                animation.cancel();
+            } catch (error) {}
 
-                if (settingsAnim === animation) {
-                    settingsAnim = null;
-                }
-            })
+            if (settingsAnim === animation) {
+                settingsAnim = null;
+            }
+        })
             .catch(() => {});
     }
 
@@ -1001,7 +1001,7 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
     const ADD_BATTLE_SELECTOR = '.IconStyle-iconAddBattle';
     const MANUAL_CLICK_GRACE_MS = 1200;
     const CROSSED_SOUND_URL =
-        'https://raw.githubusercontent.com/msi250299-spec/ts/main/crossed.mp3';
+          'https://raw.githubusercontent.com/msi250299-spec/ts/main/crossed.mp3';
 
     const crossedAudio = new Audio(CROSSED_SOUND_URL);
 
@@ -1183,13 +1183,13 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
     function createCap() {
         // Ширина шапки = ширина прямоугольника с кнопками.
         const W =
-            Math.round(
-                (
-                    BUTTON_COUNT * parseFloat(scaled(58)) +
-                    (BUTTON_COUNT - 1) * parseFloat(scaled(6)) +
-                    2 * parseFloat(scaled(8)) + 2
-                ) * 10
-            ) / 10;
+              Math.round(
+                  (
+                      BUTTON_COUNT * parseFloat(scaled(58)) +
+                      (BUTTON_COUNT - 1) * parseFloat(scaled(6)) +
+                      2 * parseFloat(scaled(8)) + 2
+                  ) * 10
+              ) / 10;
         const H = parseFloat(scaled(21));
         const g = capGeometry(W, H);
 
@@ -1212,18 +1212,18 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
         // Свечение линии не заходит на кнопки под шапкой.
         const reach = g.r + 12;
         const clip =
-            'polygon(' +
-            [
-                [-60, -60],
-                [W + 60, -60],
-                [W + 60, H + reach],
-                [W - g.r, H + reach],
-                [W - g.r, H],
-                [g.r, H],
-                [g.r, H + reach],
-                [-60, H + reach]
-            ].map(([x, y]) => x + 'px ' + y + 'px').join(', ') +
-            ')';
+              'polygon(' +
+              [
+                  [-60, -60],
+                  [W + 60, -60],
+                  [W + 60, H + reach],
+                  [W - g.r, H + reach],
+                  [W - g.r, H],
+                  [g.r, H],
+                  [g.r, H + reach],
+                  [-60, H + reach]
+              ].map(([x, y]) => x + 'px ' + y + 'px').join(', ') +
+              ')';
 
         const layer = () => {
             const svg = svgEl('svg', {
@@ -1321,9 +1321,9 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
             borderTop: 'none',
             borderRadius: scaled(9),
             boxShadow:
-                GLOW_BASE + ', ' +
-                'inset 0 -' + glow(4) + ' ' + glow(8) + ' rgba(' + BEIGE + ',0.10), ' +
-                DROP_SHADOW,
+            GLOW_BASE + ', ' +
+            'inset 0 -' + glow(4) + ' ' + glow(8) + ' rgba(' + BEIGE + ',0.10), ' +
+            DROP_SHADOW,
             backdropFilter: 'none',
             pointerEvents: 'auto',
             cursor: 'default'
@@ -1355,8 +1355,8 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
                 outline: 'none',
                 userSelect: 'none',
                 transition:
-                    'background 0.15s, box-shadow 0.15s, ' +
-                    'border-color 0.15s, color 0.15s'
+                'background 0.15s, box-shadow 0.15s, ' +
+                'border-color 0.15s, color 0.15s'
             });
 
             look(button, false);
@@ -1456,7 +1456,1177 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
             userSelect: 'none'
         });
 
+        // Вкладки секретного окна
+        let activeTab = 'stats';
+
+        const tabBar = document.createElement('div');
+
+        Object.assign(tabBar.style, {
+            display: 'flex',
+            width: '100%',
+            boxSizing: 'border-box',
+            padding: scaled(7) + ' ' + scaled(9) + ' 0',
+            gap: scaled(5)
+        });
+
+        const statsView = document.createElement('div');
+
+        Object.assign(statsView.style, {
+            display: 'flex',
+            flexDirection: 'column',
+            boxSizing: 'border-box',
+            padding: scaled(7) + ' ' + scaled(9),
+            gap: scaled(6),
+            color: 'rgba(243,236,221,0.9)',
+            fontFamily: FONT_UI,
+            fontSize: scaled(9)
+        });
+
+        const makeTab = (label, name) => {
+            const button = document.createElement('button');
+            button.textContent = label;
+
+            Object.assign(button.style, {
+                flex: '1',
+                padding: scaled(7) + 'px',
+                border: '1px solid rgba(' + BEIGE + ',0.25)',
+                borderRadius: scaled(5),
+                background: 'rgba(255,255,255,0.04)',
+                color: 'rgba(243,236,221,0.65)',
+                fontFamily: FONT_UI,
+                fontSize: scaled(8),
+                letterSpacing: '0.12em',
+                cursor: 'pointer',
+                transition: 'all 0.15s'
+            });
+
+            button.addEventListener('click', () => {
+                activeTab = name;
+                statsView.style.display = name === 'stats' ? 'flex' : 'none';
+                scroll.style.display = name === 'settings' ? 'flex' : 'none';
+
+                updateTabs();
+                keySound();
+            });
+
+            tabBar.appendChild(button);
+            return button;
+        };
+
+        const statsTab = makeTab('СТАТИСТИКА', 'stats');
+        const settingsTab = makeTab('НАСТРОЙКИ', 'settings');
+
+        const updateTabs = () => {
+            [statsTab, settingsTab].forEach((button, index) => {
+                const active = (index === 0 && activeTab === 'stats') ||
+                      (index === 1 && activeTab === 'settings');
+
+                button.style.background = active
+                    ? 'rgba(190,150,85,0.18)'
+                : 'rgba(255,255,255,0.04)';
+
+                button.style.color = active
+                    ? 'rgba(244,205,125,0.95)'
+                : 'rgba(243,236,221,0.55)';
+
+                button.style.borderColor = active
+                    ? 'rgba(' + BEIGE + ',0.55)'
+                : 'rgba(' + BEIGE + ',0.20)';
+            });
+        };
+
+        updateTabs();
+
         const scroll = document.createElement('div');
+
+        // Статистика DMN
+        const statsData = {
+            all:   { wins: 0, losses: 0, draws: 0, kills: 0, deaths: 0 },
+            week:  { wins: 0, losses: 0, draws: 0, kills: 0, deaths: 0 },
+            month: { wins: 0, losses: 0, draws: 0, kills: 0, deaths: 0 },
+            day:   { wins: 0, losses: 0, draws: 0, kills: 0, deaths: 0 }
+        };
+
+        // DMN: автоматическое сохранение статистики
+        (() => {
+            const STORAGE_KEY = 'dmn_stats_v1';
+
+            // Загружаем сохранённые результаты
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+                if (saved) {
+                    for (const period of ['all', 'week', 'month', 'day']) {
+                        if (saved[period]) {
+                            Object.assign(statsData[period], saved[period]);
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('[DMN] Ошибка загрузки:', error);
+            }
+
+            // Автоматическое сохранение при любом изменении
+            function save() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(statsData));
+                } catch (error) {
+                    console.error('[DMN] Ошибка сохранения:', error);
+                }
+            }
+
+            // Перехватываем изменения статистики
+            for (const period of ['all', 'week', 'month', 'day']) {
+                statsData[period] = new Proxy(statsData[period], {
+                    set(target, property, value) {
+                        target[property] = value;
+                        save();
+                        return true;
+                    }
+                });
+            }
+
+            console.log('[DMN] Автосохранение включено');
+        })();
+
+        let statsPeriod = 'all';
+
+        const GOLD = '#E5B94F';
+        const GREEN = '#16A875';
+        const RED = '#D94350';
+        const DRAW = '#E58B32';
+        const MUTED = 'rgba(225,235,229,0.88)';
+        Object.assign(statsView.style, {
+
+            display: 'flex',
+            flexDirection: 'column',
+            boxSizing: 'border-box',
+            padding: scaled(7) + ' ' + scaled(9),
+            gap: scaled(6),
+            color: 'rgba(243,236,221,0.9)',
+            fontFamily: FONT_UI,
+            fontSize: scaled(9)
+        });
+
+        // Периоды
+        const periodBar = document.createElement('div');
+
+        Object.assign(periodBar.style, {
+            display: 'flex',
+            gap: scaled(2),
+            paddingBottom: scaled(5),
+            borderBottom: '1px solid rgba(200,215,205,0.13)',
+            flexShrink: '0'
+        });
+
+        const periodButtons = {};
+
+        const makePeriodButton = (label, period) => {
+            const button = document.createElement('button');
+            button.textContent = label;
+
+            Object.assign(button.style, {
+                flex: '1',
+                padding: scaled(6) + ' ' + scaled(2),
+                background: 'transparent',
+                border: '1px solid transparent',
+                borderRadius: scaled(3),
+                color: MUTED,
+                fontFamily: FONT_UI,
+                fontSize: scaled(7),
+                whiteSpace: 'nowrap',
+                fontWeight: '700',
+                cursor: 'pointer',
+                transition: 'all .2s ease'
+            });
+
+            button.addEventListener('click', () => {
+                statsPeriod = period;
+                updateStats();
+                keySound();
+            });
+
+            periodButtons[period] = button;
+            periodBar.appendChild(button);
+        };
+
+        makePeriodButton('ДЕНЬ', 'day');
+        makePeriodButton('НЕДЕЛЯ', 'week');
+        makePeriodButton('МЕСЯЦ', 'month');
+        makePeriodButton('ВСЁ ВРЕМЯ', 'all');
+
+        // Круговая диаграмма
+        const chartWrap = document.createElement('div');
+
+        Object.assign(chartWrap.style, {
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: scaled(7) + ' 0',
+            flexShrink: '0'
+        });
+
+        const chart = document.createElement('div');
+
+        Object.assign(chart.style, {
+            position: 'relative',
+            width: scaled(88),
+            height: scaled(88),
+            borderRadius: '50%',
+            filter: 'drop-shadow(0 5px 7px rgba(0,0,0,0.45))',
+            transition: 'transform .3s cubic-bezier(.2,.8,.2,1)'
+        });
+
+        const chartSvg = document.createElementNS(
+            'http://www.w3.org/2000/svg',
+            'svg'
+        );
+
+        chartSvg.setAttribute('viewBox', '0 0 100 100');
+
+        Object.assign(chartSvg.style, {
+            position: 'absolute',
+            inset: '0',
+            width: '100%',
+            height: '100%',
+            overflow: 'visible'
+        });
+
+        const chartCenter = document.createElement('div');
+
+        Object.assign(chartCenter.style, {
+            position: 'absolute',
+            top: '17%',
+            left: '17%',
+            width: '66%',
+            height: '66%',
+            borderRadius: '50%',
+            background: 'radial-gradient(circle at 35% 25%, #34443b 0%, #19251f 58%, #0c1511 100%)',
+            border: '1px solid rgba(205,220,205,0.25)',
+            boxShadow: [
+                'inset 0 3px 7px rgba(255,255,255,0.10)',
+                'inset 0 -5px 9px rgba(0,0,0,0.55)',
+                '0 1px 4px rgba(0,0,0,0.5)'
+            ].join(','),
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            pointerEvents: 'none'
+        });
+
+        const matchCount = document.createElement('div');
+
+        Object.assign(matchCount.style, {
+            color: '#f0f3ed',
+            fontFamily: FONT_UI,
+            fontSize: scaled(17),
+            fontWeight: '700',
+            textShadow: '0 2px 5px rgba(0,0,0,0.7)'
+        });
+
+        const matchCaption = document.createElement('div');
+        matchCaption.textContent = 'МАТЧЕЙ';
+
+        Object.assign(matchCaption.style, {
+            color: MUTED,
+            fontFamily: FONT_UI,
+            fontSize: scaled(7),
+            letterSpacing: '0.12em'
+        });
+
+        chartCenter.append(matchCount, matchCaption);
+        chart.append(chartSvg, chartCenter);
+        chartWrap.appendChild(chart);
+
+        // Анимация круга
+        let chartSectors = [];
+
+        chartWrap.addEventListener('mouseenter', () => {
+            chart.style.transform = 'translateY(-4px) scale(1.04)';
+
+            chartSectors.forEach(sector => {
+                sector.path.setAttribute(
+                    'transform',
+                    `translate(${sector.x} ${sector.y})`
+                );
+            });
+        });
+
+        chartWrap.addEventListener('mouseleave', () => {
+            chart.style.transform = 'translateY(0) scale(1)';
+
+            chartSectors.forEach(sector => {
+                sector.path.setAttribute('transform', 'translate(0 0)');
+            });
+        });
+
+        const createSector = (startAngle, endAngle, color) => {
+            const cx = 50;
+            const cy = 50;
+            const outer = 48;
+            const inner = 29;
+
+            const gap = Math.min(1.2, (endAngle - startAngle) / 4);
+
+            const start = (startAngle + gap - 90) * Math.PI / 180;
+            const end = (endAngle - gap - 90) * Math.PI / 180;
+
+            const x1 = cx + outer * Math.cos(start);
+            const y1 = cy + outer * Math.sin(start);
+            const x2 = cx + outer * Math.cos(end);
+            const y2 = cy + outer * Math.sin(end);
+
+            const x3 = cx + inner * Math.cos(end);
+            const y3 = cy + inner * Math.sin(end);
+            const x4 = cx + inner * Math.cos(start);
+            const y4 = cy + inner * Math.sin(start);
+
+            const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+            const path = document.createElementNS(
+                'http://www.w3.org/2000/svg',
+                'path'
+            );
+
+            path.setAttribute('d', [
+                `M ${x1} ${y1}`,
+                `A ${outer} ${outer} 0 ${largeArc} 1 ${x2} ${y2}`,
+                `L ${x3} ${y3}`,
+                `A ${inner} ${inner} 0 ${largeArc} 0 ${x4} ${y4}`,
+                'Z'
+            ].join(' '));
+
+            path.setAttribute('fill', color);
+            path.setAttribute('transform', 'translate(0 0)');
+
+            path.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)';
+            path.style.transformBox = 'fill-box';
+            path.style.filter = 'brightness(1)';
+
+            const middle = (startAngle + endAngle) / 2;
+            const radians = (middle - 90) * Math.PI / 180;
+
+            return {
+                path,
+                x: Math.cos(radians) * 3.5,
+                y: Math.sin(radians) * 3.5
+            };
+        };
+
+        // Легенда
+        const legend = document.createElement('div');
+
+        Object.assign(legend.style, {
+            display: 'flex',
+            justifyContent: 'space-around',
+            padding: scaled(3) + ' 0 ' + scaled(6),
+            borderBottom: '1px solid rgba(200,215,205,0.13)',
+            flexShrink: '0'
+        });
+
+        const makeLegendItem = (label, color) => {
+            const item = document.createElement('div');
+
+            Object.assign(item.style, {
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: scaled(2)
+            });
+
+            const value = document.createElement('div');
+
+            Object.assign(value.style, {
+                color,
+                fontFamily: FONT_UI,
+                fontSize: scaled(13),
+                fontWeight: '700',
+                textShadow: '0 1px 5px rgba(0,0,0,0.5)'
+            });
+
+            const caption = document.createElement('div');
+            caption.textContent = label;
+
+            Object.assign(caption.style, {
+                color: MUTED,
+                fontFamily: FONT_UI,
+                fontSize: scaled(7),
+                letterSpacing: '0.04em'
+            });
+
+            item.append(value, caption);
+            legend.appendChild(item);
+
+            return value;
+        };
+
+        const winsValue = makeLegendItem('ПОБЕДЫ', GREEN);
+        const lossesValue = makeLegendItem('ПОРАЖЕНИЯ', RED);
+        const drawsValue = makeLegendItem('НИЧЬИ', DRAW);
+
+        // K/D и процент побед
+        const kdBlock = document.createElement('div');
+
+        Object.assign(kdBlock.style, {
+            display: 'grid',
+            gridTemplateColumns: '1fr auto 1fr',
+            alignItems: 'center',
+            padding: scaled(5) + ' 0',
+            borderBottom: '1px solid rgba(200,215,205,0.13)',
+            flexShrink: '0'
+        });
+
+        const makeMetric = (label, color) => {
+            const block = document.createElement('div');
+
+            Object.assign(block.style, {
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: scaled(2)
+            });
+
+            const title = document.createElement('div');
+            title.textContent = label;
+
+            Object.assign(title.style, {
+                color: MUTED,
+                fontFamily: FONT_UI,
+                fontSize: scaled(8),
+                letterSpacing: '0.15em'
+            });
+
+            const value = document.createElement('div');
+
+            Object.assign(value.style, {
+                color,
+                fontFamily: FONT_UI,
+                fontSize: scaled(18),
+                fontWeight: '700',
+                textShadow: '0 2px 6px rgba(0,0,0,0.55)'
+            });
+
+            block.append(title, value);
+            kdBlock.appendChild(block);
+
+            return value;
+        };
+
+
+        const winRateValue = makeMetric('ПОБЕДЫ', GREEN);
+
+        // Кнопка сброса статистики
+        const resetStatsButton = document.createElement('button');
+        resetStatsButton.textContent = '↻';
+        resetStatsButton.title = 'Сбросить статистику';
+
+        Object.assign(resetStatsButton.style, {
+            width: scaled(22),
+height: scaled(22),
+            padding: '0',
+            alignSelf: 'center',
+            justifySelf: 'center',
+
+            background: 'linear-gradient(180deg, rgba(125,35,43,0.95), rgba(65,17,23,0.98))',
+            border: '1px solid rgba(235,90,100,0.65)',
+            borderRadius: scaled(5),
+
+            color: '#FFE1E2',
+            fontFamily: 'Arial, sans-serif',
+            fontSize: scaled(19),
+            fontWeight: '700',
+            lineHeight: '1',
+
+            cursor: 'pointer',
+            boxShadow: '0 2px 5px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,190,190,0.2)',
+            transition: 'all 0.15s ease'
+        });
+
+        resetStatsButton.addEventListener('mouseenter', () => {
+            resetStatsButton.style.borderColor = '#FF8A91';
+            resetStatsButton.style.background =
+                'linear-gradient(180deg, rgba(165,48,58,1), rgba(95,24,32,1))';
+        });
+
+        resetStatsButton.addEventListener('mouseleave', () => {
+            resetStatsButton.style.borderColor = 'rgba(235,90,100,0.65)';
+            resetStatsButton.style.background =
+                'linear-gradient(180deg, rgba(125,35,43,0.95), rgba(65,17,23,0.98))';
+        });
+
+        kdBlock.appendChild(resetStatsButton);
+
+        const kdValue = makeMetric('K / D', GOLD);
+
+
+        // Убийства, смерти и доставки флагов
+        const combatStats = document.createElement('div');
+
+        Object.assign(combatStats.style, {
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+            gap: scaled(5),
+            padding: scaled(5) + ' 0',
+            flexShrink: '0'
+        });
+
+        const makeCombatStat = (label, color, background) => {
+            const block = document.createElement('div');
+
+            Object.assign(block.style, {
+                position: 'relative',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: scaled(5),
+                padding: scaled(8) + ' ' + scaled(5),
+                minHeight: scaled(48),
+                background: background,
+                border: `1px solid ${color}35`,
+                borderRadius: scaled(4),
+                boxShadow: 'inset 0 1px 4px rgba(255,255,255,0.045)',
+                overflow: 'hidden',
+                minWidth: '0'
+            });
+
+            const accent = document.createElement('div');
+
+            Object.assign(accent.style, {
+                position: 'absolute',
+                left: '0',
+                top: '0',
+                bottom: '0',
+                width: '3px',
+                background: color,
+                boxShadow: `0 0 8px ${color}80`
+            });
+
+            const caption = document.createElement('div');
+            caption.textContent = label;
+
+            Object.assign(caption.style, {
+                width: '100%',
+                height: scaled(12),
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: MUTED,
+                fontFamily: FONT_UI,
+                fontSize: scaled(6.5),
+                letterSpacing: '0.04em',
+                textAlign: 'center',
+                whiteSpace: 'normal',
+                lineHeight: '1'
+            });
+
+            const value = document.createElement('div');
+
+            Object.assign(value.style, {
+                width: '100%',
+                color,
+                fontFamily: FONT_UI,
+                fontSize: scaled(16),
+                fontWeight: '700',
+                textAlign: 'center',
+                lineHeight: '1',
+                textShadow: '0 2px 5px rgba(0,0,0,0.5)'
+            });
+
+            // Сохраняем fill для совместимости с updateStats()
+            const fill = document.createElement('div');
+
+            block.append(accent, caption, value);
+            combatStats.appendChild(block);
+
+            return { value, fill };
+        };
+
+        const killsStat = makeCombatStat(
+            'УБИЙСТВА',
+            GREEN,
+            'linear-gradient(145deg, rgba(22,168,117,0.13), rgba(8,16,13,0.45))'
+        );
+
+        const deathsStat = makeCombatStat(
+            'СМЕРТИ',
+            RED,
+            'linear-gradient(145deg, rgba(217,67,80,0.13), rgba(8,16,13,0.45))'
+        );
+
+        const flagsStat = makeCombatStat(
+            'ДОСТАВЛЕНО ФЛАГОВ',
+            '#50B6FF',
+            'linear-gradient(145deg, rgba(80,182,255,0.13), rgba(8,16,13,0.45))'
+        );
+
+        // Обновление статистики
+        const updateStats = () => {
+            const data = statsData[statsPeriod];
+
+            const total = data.wins + data.losses + data.draws;
+            const kd = data.deaths
+            ? data.kills / data.deaths
+            : data.kills;
+
+            matchCount.textContent = total.toLocaleString('ru-RU');
+
+            winsValue.textContent = data.wins.toLocaleString('ru-RU');
+            lossesValue.textContent = data.losses.toLocaleString('ru-RU');
+            drawsValue.textContent = data.draws.toLocaleString('ru-RU');
+
+            kdValue.textContent = kd.toFixed(2);
+
+            const winRate = total > 0
+            ? data.wins / total * 100
+            : 0;
+
+            winRateValue.textContent = winRate.toFixed(1) + '%';
+
+            killsStat.value.textContent =
+                data.kills.toLocaleString('ru-RU');
+
+            deathsStat.value.textContent =
+                data.deaths.toLocaleString('ru-RU');
+
+            flagsStat.value.textContent =
+                (data.flags || 0).toLocaleString('ru-RU');
+
+            const combatTotal =
+                  data.kills + data.deaths + (data.flags || 0) || 1;
+
+            killsStat.fill.style.width =
+                (data.kills / combatTotal * 100) + '%';
+
+            deathsStat.fill.style.width =
+                (data.deaths / combatTotal * 100) + '%';
+
+            flagsStat.fill.style.width =
+                ((data.flags || 0) / combatTotal * 100) + '%';
+
+            // Перерисовка секторов
+            chartSvg.innerHTML = '';
+            chartSectors = [];
+
+            const sectors = [
+                { value: data.wins, color: GREEN },
+                { value: data.losses, color: RED },
+                { value: data.draws, color: DRAW }
+            ];
+
+            let angle = 0;
+
+            sectors.forEach(sector => {
+                const sectorAngle = total
+                ? sector.value / total * 360
+                : 0;
+
+                if (sectorAngle > 0) {
+                    const result = createSector(
+                        angle,
+                        angle + sectorAngle,
+                        sector.color
+                    );
+
+                    chartSvg.appendChild(result.path);
+                    chartSectors.push(result);
+                }
+
+                angle += sectorAngle;
+            });
+
+            if (chartWrap.matches(':hover')) {
+                chartSectors.forEach(sector => {
+                    sector.path.setAttribute(
+                        'transform',
+                        `translate(${sector.x} ${sector.y})`
+                    );
+                });
+            }
+
+            Object.entries(periodButtons).forEach(([period, button]) => {
+                const active = period === statsPeriod;
+
+                button.style.color = active ? GOLD : MUTED;
+                button.style.background = active
+                    ? 'rgba(229,185,79,0.12)'
+                : 'transparent';
+
+                button.style.borderColor = active
+                    ? 'rgba(229,185,79,0.35)'
+                : 'transparent';
+            });
+        };
+
+        // Сброс всей статистики
+       resetStatsButton.addEventListener('click', () => {
+    keySound();
+
+    if (!confirm('Сбросить всю статистику за все периоды?')) return;
+
+            for (const period of Object.keys(statsData)) {
+                for (const key of Object.keys(statsData[period])) {
+                    statsData[period][key] = 0;
+                }
+            }
+
+            updateStats();
+keySound();
+
+            console.log('[DMN] Вся статистика сброшена');
+        });
+
+        statsView.append(
+            periodBar,
+            chartWrap,
+            legend,
+            kdBlock,
+            combatStats
+        );
+
+        updateStats();
+
+
+        // DMN: подсчёт побед, поражений и ничьих по итогам боя
+        (() => {
+            if (window.dmnBattleResultHook) return;
+            window.dmnBattleResultHook = true;
+
+            const SELECTOR = '.BattleResultHeaderComponentStyle-resultText';
+
+            let resultCounted = false;
+            let resetTimer = null;
+
+            const RESULTS = {
+                'ПОБЕДА': 'wins',
+                'ПОРАЖЕНИЕ': 'losses',
+                'НИЧЬЯ': 'draws',
+                'VICTORY': 'wins',
+                'DEFEAT': 'losses',
+                'DRAW': 'draws',
+                'TIE': 'draws'
+            };
+
+            function checkBattleResult() {
+                const element = document.querySelector(SELECTOR);
+
+                if (!element) {
+                    if (resetTimer === null) {
+                        resetTimer = setTimeout(() => {
+                            resultCounted = false;
+                            resetTimer = null;
+                        }, 2000);
+                    }
+                    return;
+                }
+
+                if (resetTimer !== null) {
+                    clearTimeout(resetTimer);
+                    resetTimer = null;
+                }
+
+                if (resultCounted) return;
+
+                const text = element.textContent
+                .trim()
+                .toUpperCase()
+                .replace(/\s+/g, ' ');
+
+                const statKey = RESULTS[text];
+
+                if (!statKey) return;
+
+                resultCounted = true;
+
+                for (const period of ['all', 'week', 'month', 'day']) {
+                    statsData[period][statKey]++;
+                }
+
+                updateStats();
+
+                console.log(`[DMN] Результат боя: ${text} (+1 ${statKey})`);
+            }
+
+            const observer = new MutationObserver(checkBattleResult);
+
+            observer.observe(document.documentElement, {
+                childList: true,
+                subtree: true,
+                characterData: true
+            });
+
+            checkBattleResult();
+
+            console.log('[DMN] Отслеживание результатов боя включено');
+        })();
+
+
+
+
+
+// DMN: убийства по звуку, смерти по TAB
+(() => {
+    if (window.dmnCombatSoundHook) return;
+    window.dmnCombatSoundHook = true;
+
+    const originalStart = AudioBufferSourceNode.prototype.start;
+
+    const KILL_FINGERPRINT = 'd7b3c230';
+    const DEATH_FINGERPRINT = '5c9895c9';
+
+    const KILL_DURATION = 1.4841875;
+    const DEATH_DURATION = 2.9779583333333335;
+    const TOLERANCE = 0.003;
+
+    const HUD_SELECTOR = '.BattleHudComponentStyle-hudContainer';
+    const ROW_SELECTOR = '.BattleTabStatisticComponentStyle-selectedRowBackGround';
+    const CELL_SELECTOR = '.BattleTabStatisticComponentStyle-dlCell';
+
+    let lastDeaths = null;
+    let baselineTimer = null;
+    let deathCheckPending = false;
+    let lastDeathCheck = 0;
+
+    function isInBattle() {
+        return !!document.querySelector(HUD_SELECTOR);
+    }
+
+    function getFingerprint(buffer) {
+        let hash = 2166136261;
+
+        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+            const samples = buffer.getChannelData(channel);
+
+            for (let i = 0; i < samples.length; i += 97) {
+                hash ^= Math.round(samples[i] * 32767) & 0xffff;
+                hash = Math.imul(hash, 16777619);
+            }
+        }
+
+        return (hash >>> 0).toString(16);
+    }
+
+
+
+function pressTabAndRead(callback) {
+    if (!isInBattle()) return;
+
+    const PANEL_SELECTOR =
+        '.BattleTabStatisticComponentStyle-container.tt-expanded';
+
+    function readDeaths(panel) {
+        const cell = panel?.querySelector(CELL_SELECTOR);
+        const match = cell?.textContent.trim().match(/^(\d+)\s*\/\s*(\d+)$/);
+
+        return match ? Number(match[2]) : null;
+    }
+
+    // Если TAB открыт вручную, ничего не скрываем и не закрываем.
+    const existingPanel = document.querySelector(PANEL_SELECTOR);
+
+    if (existingPanel) {
+        callback(readDeaths(existingPanel));
+        return;
+    }
+
+    const keyEvent = type => new KeyboardEvent(type, {
+        key: 'Tab',
+        code: 'Tab',
+        keyCode: 9,
+        which: 9,
+        bubbles: true,
+        cancelable: true
+    });
+
+    let finished = false;
+    let panel = null;
+
+    const observer = new MutationObserver(() => {
+        if (finished) return;
+
+        const found = document.querySelector(PANEL_SELECTOR);
+
+        if (!found) return;
+
+        panel = found;
+
+        // Скрываем только автоматически открытую панель.
+        panel.style.setProperty('visibility', 'hidden', 'important');
+
+        const deaths = readDeaths(panel);
+
+        if (deaths === null) return;
+
+        finished = true;
+        observer.disconnect();
+
+        document.dispatchEvent(keyEvent('keyup'));
+
+        callback(deaths);
+    });
+
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class']
+    });
+
+    document.dispatchEvent(keyEvent('keydown'));
+
+    setTimeout(() => {
+        if (finished) return;
+
+        finished = true;
+        observer.disconnect();
+
+        document.dispatchEvent(keyEvent('keyup'));
+
+        console.log('[DMN TAB] Не удалось прочитать статистику');
+    }, 1000);
+}
+
+
+    function initializeBaseline() {
+        if (!isInBattle() || lastDeaths !== null) return;
+
+        pressTabAndRead(deaths => {
+            if (deaths !== null) {
+                lastDeaths = deaths;
+                console.log('[DMN TAB] Начальное число смертей:', lastDeaths);
+                return;
+            }
+
+            if (isInBattle()) {
+                baselineTimer = setTimeout(initializeBaseline, 500);
+            }
+        });
+    }
+
+    function checkDeathByTab() {
+        const now = Date.now();
+
+        if (
+            deathCheckPending ||
+            now - lastDeathCheck < 1500 ||
+            !isInBattle()
+        ) return;
+
+        deathCheckPending = true;
+        lastDeathCheck = now;
+
+        pressTabAndRead(deaths => {
+            deathCheckPending = false;
+
+            if (deaths === null) {
+                console.log('[DMN TAB] Не удалось прочитать статистику');
+                return;
+            }
+
+            if (lastDeaths === null) {
+                lastDeaths = deaths;
+                console.log('[DMN TAB] Начальное число смертей:', deaths);
+                return;
+            }
+
+            const difference = deaths - lastDeaths;
+
+            if (difference > 0) {
+                lastDeaths = deaths;
+
+                for (const period of ['all', 'week', 'month', 'day']) {
+                    statsData[period].deaths += difference;
+                }
+
+                updateStats();
+
+                console.log('[DMN] +' + difference + ' СМЕРТЬ по TAB');
+            } else {
+                console.log('[DMN TAB] Смертей не прибавилось:', deaths);
+            }
+        });
+    }
+
+    function addKill() {
+        for (const period of ['all', 'week', 'month', 'day']) {
+            statsData[period].kills++;
+        }
+
+        updateStats();
+        console.log('[DMN] +1 УБИЙСТВО');
+    }
+
+    const battleObserver = new MutationObserver(() => {
+        if (isInBattle()) {
+            if (lastDeaths === null && baselineTimer === null) {
+                baselineTimer = setTimeout(() => {
+                    baselineTimer = null;
+                    initializeBaseline();
+                }, 1000);
+            }
+        } else {
+            lastDeaths = null;
+            deathCheckPending = false;
+
+            if (baselineTimer !== null) {
+                clearTimeout(baselineTimer);
+                baselineTimer = null;
+            }
+        }
+    });
+
+    battleObserver.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+    });
+
+    if (isInBattle()) {
+        baselineTimer = setTimeout(() => {
+            baselineTimer = null;
+            initializeBaseline();
+        }, 1000);
+    }
+
+    AudioBufferSourceNode.prototype.start = function () {
+        const buffer = this.buffer;
+
+        if (buffer && isInBattle()) {
+            const duration = buffer.duration;
+            const channels = buffer.numberOfChannels;
+
+            if (
+                channels === 2 &&
+                buffer.length === 142942 &&
+                Math.abs(duration - DEATH_DURATION) <= TOLERANCE &&
+                getFingerprint(buffer) === DEATH_FINGERPRINT
+            ) {
+                console.log('[DMN] Сигнал смерти: проверяю TAB');
+                checkDeathByTab();
+            } else if (
+                channels === 1 &&
+                Math.abs(duration - KILL_DURATION) <= TOLERANCE &&
+                getFingerprint(buffer) === KILL_FINGERPRINT
+            ) {
+                addKill();
+            }
+        }
+
+        return originalStart.apply(this, arguments);
+    };
+
+    console.log('[DMN] Убийства по звуку, смерти по TAB включены');
+})();
+
+
+
+        // Подсчёт доставок флага
+        const killMessage = '[DMN] Overcompensate доставил флаг';
+        let rawDeliveries = 0;
+        let countedDeliveries = 0;
+
+        const killObserver = new MutationObserver(mutations => {
+            for (const mutation of mutations) {
+                for (const node of mutation.addedNodes) {
+                    const text = node.textContent || '';
+
+                    if (text.includes(killMessage)) {
+                        rawDeliveries++;
+
+                        const realDeliveries = Math.floor(rawDeliveries / 2);
+                        const difference = realDeliveries - countedDeliveries;
+
+                        if (difference > 0) {
+                            countedDeliveries = realDeliveries;
+
+                            statsData.all.flags =
+                                (statsData.all.flags || 0) + difference;
+
+                            statsData.week.flags =
+                                (statsData.week.flags || 0) + difference;
+
+                            statsData.month.flags =
+                                (statsData.month.flags || 0) + difference;
+
+                            statsData.day.flags =
+                                (statsData.day.flags || 0) + difference;
+
+                            updateStats();
+
+                            console.log('[DMN] Доставок:', realDeliveries);
+                        }
+                    }
+                }
+            }
+        });
+
+        killObserver.observe(document.documentElement, {
+            childList: true,
+            subtree: true
+        });
+
+        // DMN: единый подсчёт убийств и смертей по звуку
+        (() => {
+            if (window.dmnCombatSoundHook) return;
+            window.dmnCombatSoundHook = true;
+
+            const originalStart = AudioBufferSourceNode.prototype.start;
+
+            const KILL_SOUND = {
+                duration: 1.4841875,
+                channels: 1
+            };
+
+            const DEATH_SOUND = {
+                duration: 2.9779583333333335,
+                channels: 2
+            };
+
+            const tolerance = 0.003;
+
+            AudioBufferSourceNode.prototype.start = function () {
+                const buffer = this.buffer;
+
+                if (buffer) {
+                    const duration = buffer.duration;
+                    const channels = buffer.numberOfChannels;
+
+                    // Убийство
+                    if (
+                        channels === KILL_SOUND.channels &&
+                        Math.abs(duration - KILL_SOUND.duration) <= tolerance
+                    ) {
+                        statsData.all.kills++;
+                        statsData.week.kills++;
+                        statsData.month.kills++;
+                        statsData.day.kills++;
+
+                        updateStats();
+
+                        console.log('[DMN] +1 УБИЙСТВО');
+                    }
+
+                    // Смерть
+                    else if (
+                        channels === DEATH_SOUND.channels &&
+                        Math.abs(duration - DEATH_SOUND.duration) <= tolerance
+                    ) {
+                        statsData.all.deaths++;
+                        statsData.week.deaths++;
+                        statsData.month.deaths++;
+                        statsData.day.deaths++;
+
+                        updateStats();
+
+                        console.log('[DMN] +1 СМЕРТЬ');
+                    }
+                }
+
+                return originalStart.apply(this, arguments);
+            };
+
+            console.log('[DMN] Подсчёт убийств и смертей включён');
+        })();
 
         Object.assign(scroll.style, {
             position: 'relative',
@@ -1470,6 +2640,12 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
             gap: scaled(7)
         });
 
+
+
+        scroll.style.display = 'none';
+
+        box.appendChild(tabBar);
+        box.appendChild(statsView);
         box.appendChild(scroll);
 
         const TEXT = {
@@ -1548,16 +2724,16 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
                 const on = !!S[key];
 
                 Object.assign(sw.style, on
-                    ? {
-                        background: 'linear-gradient(145deg, #1f8a5b, #12573b)',
-                        border: '1px solid rgba(' + BEIGE + ',0.60)',
-                        boxShadow: '0 0 ' + scaled(6) + ' rgba(31,138,91,0.55)'
-                    }
-                    : {
-                        background: 'rgba(40,48,44,0.85)',
-                        border: '1px solid rgba(' + BEIGE + ',0.22)',
-                        boxShadow: 'none'
-                    });
+                              ? {
+                    background: 'linear-gradient(145deg, #1f8a5b, #12573b)',
+                    border: '1px solid rgba(' + BEIGE + ',0.60)',
+                    boxShadow: '0 0 ' + scaled(6) + ' rgba(31,138,91,0.55)'
+                }
+                              : {
+                    background: 'rgba(40,48,44,0.85)',
+                    border: '1px solid rgba(' + BEIGE + ',0.22)',
+                    boxShadow: 'none'
+                });
 
                 knob.style.left = on ? scaled(15) : scaled(2);
                 knob.style.background = on ? '#f6efdf' : 'rgba(243,236,221,0.55)';
@@ -1870,7 +3046,7 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
                 setTimeout(() => {
                     nickInput.style.borderColor = document.activeElement === nickInput
                         ? 'rgba(' + BEIGE + ',0.55)'
-                        : 'rgba(' + BEIGE + ',0.22)';
+                    : 'rgba(' + BEIGE + ',0.22)';
                 }, 500);
             }
         };
@@ -2314,10 +3490,10 @@ var AYo6kZf,e6mxGM,FPw80r,esX8RD,NzULmZ,Gj0_x3,EfqGrDH,hHDKJR,JqeSC4,Cgp7qKG,Xcc
 
             const text = content.trim();
 
-           if (LOBBY_MARKS.some(mark => mark.toLowerCase() === text.toLowerCase())) {
-    lobby = true;
-    continue;
-}
+            if (LOBBY_MARKS.some(mark => mark.toLowerCase() === text.toLowerCase())) {
+                lobby = true;
+                continue;
+            }
 
             if (text.length > 70 || !enemySet.has(nickOf(text).toLowerCase())) {
                 continue;
